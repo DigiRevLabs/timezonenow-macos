@@ -7,3 +7,11 @@
 xcuserdata/
 DerivedData/
 
+
+# Private docs & secrets safety net
+prompts_history.md
+*.private.md
+.env
+.env.*
+*.pem
+*.p12
