@@ -32,3 +32,4 @@ jobs:
           files: |
             dist/TimezoneNow-*-macos.zip
             dist/TimezoneNow-*-macos.zip.sha256
+

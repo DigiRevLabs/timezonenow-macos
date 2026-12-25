@@ -42,3 +42,4 @@ struct TimezoneStoreTests {
         #expect(!store.pinnedCities.contains(sydney))
     }
 }
+

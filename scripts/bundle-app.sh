@@ -59,3 +59,4 @@ EOF
 codesign --force --deep --sign - "${APP_BUNDLE}"
 echo "Built ${APP_BUNDLE}"
 ls -lh "${APP_BUNDLE}/Contents/MacOS/${APP_NAME}" "${APP_BUNDLE}/Contents/Resources/AppIcon.icns"
+

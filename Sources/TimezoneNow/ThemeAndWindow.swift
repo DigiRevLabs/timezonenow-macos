@@ -36,3 +36,4 @@ struct WindowConfigurator: NSViewRepresentable {
         window.collectionBehavior.insert(.moveToActiveSpace)
     }
 }
+

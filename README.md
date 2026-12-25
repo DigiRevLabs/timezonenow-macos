@@ -1,4 +1,6 @@
-# TimezoneNow for macOS
+# TimezoneNow for macOS — by [DigiRevLabs](https://digirevlabs.com)
+
+> **Part of the [DigiRevLabs](https://digirevlabs.com) Open-Source Suite** — Explore more native apps, browser tools, and retro games at **[digirevlabs.com](https://digirevlabs.com)**.
 
 A fast, native macOS menu-bar & floating world clock with a live meeting-time scrubber by **DigiRevLabs**.
 
@@ -17,3 +19,4 @@ open dist/TimezoneNow.app
 
 ## License
 MIT License — Copyright (c) 2026 [DigiRevLabs](https://digirevlabs.com).
+

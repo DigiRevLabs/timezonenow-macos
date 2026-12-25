@@ -46,12 +46,17 @@ struct TimezoneContentView: View {
         HStack(spacing: 8) {
             HStack(spacing: 6) {
                 Image(systemName: "globe")
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(TZTheme.accent)
-                Text("TIMEZONENOW")
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
-                    .tracking(1.5)
-                    .foregroundStyle(TZTheme.textPrimary.opacity(0.88))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("TIMEZONENOW")
+                        .font(.system(size: 11, weight: .bold, design: .monospaced))
+                        .tracking(1.5)
+                        .foregroundStyle(TZTheme.textPrimary.opacity(0.9))
+                    Link("by DigiRevLabs", destination: URL(string: "https://digirevlabs.com")!)
+                        .font(.system(size: 9, weight: .medium, design: .monospaced))
+                        .foregroundStyle(TZTheme.accent.opacity(0.85))
+                }
             }
 
             Spacer()
@@ -329,3 +334,4 @@ struct TimezoneContentView: View {
         }
     }
 }
+

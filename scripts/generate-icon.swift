@@ -94,3 +94,4 @@ func renderIcon(size: Int) -> Data {
 for (name, pixels) in specs {
     try renderIcon(size: pixels).write(to: iconsetURL.appendingPathComponent(name))
 }
+

@@ -67,3 +67,4 @@ public struct CityTimeSnapshot: Identifiable, Equatable, Sendable {
         "\(city.name): \(formattedTime) \(abbreviation) (\(utcOffsetLabel))"
     }
 }
+
