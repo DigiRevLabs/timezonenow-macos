@@ -3,20 +3,24 @@ set -euo pipefail
 
 APP_NAME="TimezoneNow"
 BUNDLE_ID="com.digirevlabs.timezonenow"
-VERSION="${1:-0.1.0}"
-BUILD_DIR=".build/release"
+VERSION="${1:-0.1.1}"
 DIST_DIR="dist"
 APP_BUNDLE="${DIST_DIR}/${APP_NAME}.app"
 ICONSET_DIR="${DIST_DIR}/AppIcon.iconset"
 
-echo "Building ${APP_NAME} (${VERSION}) in release mode..."
-swift build -c release
+echo "Building ${APP_NAME} (${VERSION}) Universal Binary (arm64 + x86_64) in release mode..."
+swift build -c release --arch arm64
+swift build -c release --arch x86_64
+
+ARM64_BIN=".build/arm64-apple-macosx/release/${APP_NAME}"
+X86_64_BIN=".build/x86_64-apple-macosx/release/${APP_NAME}"
 
 rm -rf "${APP_BUNDLE}" "${ICONSET_DIR}"
 mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources"
 
-cp "${BUILD_DIR}/${APP_NAME}" "${APP_BUNDLE}/Contents/MacOS/${APP_NAME}"
+lipo -create "${ARM64_BIN}" "${X86_64_BIN}" -output "${APP_BUNDLE}/Contents/MacOS/${APP_NAME}"
 chmod +x "${APP_BUNDLE}/Contents/MacOS/${APP_NAME}"
+echo "Universal architectures: $(lipo -archs "${APP_BUNDLE}/Contents/MacOS/${APP_NAME}")"
 
 echo "Generating custom AppIcon.icns..."
 swift scripts/generate-icon.swift "${ICONSET_DIR}"
@@ -47,7 +51,7 @@ cat <<EOF > "${APP_BUNDLE}/Contents/Info.plist"
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>LSMinimumSystemVersion</key>
-    <string>14.0</string>
+    <string>13.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>

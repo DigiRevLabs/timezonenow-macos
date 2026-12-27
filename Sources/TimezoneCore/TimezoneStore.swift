@@ -1,13 +1,12 @@
+import Combine
 import Foundation
-import Observation
 
 @MainActor
-@Observable
-public final class TimezoneStore {
-    public private(set) var pinnedCities: [WorldCity]
-    public private(set) var now: Date
-    public var scrubMinutes: Double = 0
-    public var use24HourFormat: Bool {
+public final class TimezoneStore: ObservableObject {
+    @Published public private(set) var pinnedCities: [WorldCity]
+    @Published public private(set) var now: Date
+    @Published public var scrubMinutes: Double = 0
+    @Published public var use24HourFormat: Bool {
         didSet { defaults.set(use24HourFormat, forKey: Keys.use24Hour) }
     }
 

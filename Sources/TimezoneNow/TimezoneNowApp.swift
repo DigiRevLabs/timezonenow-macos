@@ -6,7 +6,7 @@ import TimezoneCore
 struct TimezoneNowApp: App {
     @Environment(\.openWindow) private var openWindow
     @AppStorage("timezonenow.hasSeenWelcome") private var hasSeenWelcome = false
-    @State private var store = TimezoneStore()
+    @StateObject private var store = TimezoneStore()
     @State private var isFloating = false
 
     var body: some Scene {
@@ -20,7 +20,7 @@ struct TimezoneNowApp: App {
                     )
                 } else {
                     WelcomeView {
-                        withAnimation(.snappy(duration: 0.25)) {
+                        withAnimation(.easeOut(duration: 0.25)) {
                             hasSeenWelcome = true
                         }
                     }

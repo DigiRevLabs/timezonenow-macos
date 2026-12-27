@@ -3,7 +3,7 @@ import SwiftUI
 import TimezoneCore
 
 struct TimezoneContentView: View {
-    @Bindable var store: TimezoneStore
+    @ObservedObject var store: TimezoneStore
     let isWindowMode: Bool
     var isFloating: Binding<Bool>? = nil
     var onOpenMainWindow: (() -> Void)? = nil
@@ -39,7 +39,7 @@ struct TimezoneContentView: View {
         .frame(width: 360)
         .background(TZTheme.background)
         .foregroundStyle(TZTheme.textPrimary)
-        .animation(.snappy(duration: 0.2), value: showAddCity)
+        .animation(.easeOut(duration: 0.2), value: showAddCity)
     }
 
     private var headerRow: some View {

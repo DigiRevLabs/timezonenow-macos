@@ -9,13 +9,19 @@ A fast, native macOS menu-bar & floating world clock with a live meeting-time sc
 - **1-Click Copy:** Click any city to copy its formatted time, or click **Copy All** for Slack/email invites.
 - **100% Offline, Zero Tracking:** Pure Swift 6 + SwiftUI with zero third-party dependencies.
 
+## Compatibility
+- **macOS 13.0 Ventura or later** — Universal Binary (**Apple Silicon & Intel Macs**)
+
 ## Build & Run
 ```bash
 git clone https://github.com/DigiRevLabs/timezonenow-macos.git
 cd timezonenow-macos
-bash scripts/bundle-app.sh 0.1.0
+swift test
+bash scripts/bundle-app.sh 0.1.1
 open dist/TimezoneNow.app
 ```
+
+> **Gatekeeper note for unsigned GitHub builds:** After moving `TimezoneNow.app` into `/Applications`, run `xattr -cr /Applications/TimezoneNow.app` once.
 
 ## License
 MIT License — Copyright (c) 2026 [DigiRevLabs](https://digirevlabs.com).

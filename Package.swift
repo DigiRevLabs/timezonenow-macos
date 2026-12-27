@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "TimezoneNow",
     platforms: [
-        .macOS(.v14)
+        .macOS(.v13)
     ],
     products: [
         .executable(name: "TimezoneNow", targets: ["TimezoneNow"]),
