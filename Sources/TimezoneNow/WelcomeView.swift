@@ -5,25 +5,20 @@ struct WelcomeView: View {
 
     var body: some View {
         ZStack {
-            RadialGradient(
-                colors: [TZTheme.accent.opacity(0.18), Color.clear],
-                center: .top,
-                startRadius: 10,
-                endRadius: 240
-            )
-            .ignoresSafeArea()
-
             VStack(spacing: 18) {
                 ZStack {
-                    Circle()
-                        .fill(TZTheme.accent.opacity(0.14))
-                        .frame(width: 64, height: 64)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(TZTheme.surface)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .stroke(TZTheme.border, lineWidth: 1)
+                        )
+                        .frame(width: 56, height: 56)
                     Image(systemName: "globe.americas.fill")
-                        .font(.system(size: 30))
+                        .font(.system(size: 26))
                         .foregroundStyle(TZTheme.accent)
-                        .shadow(color: TZTheme.accent.opacity(0.6), radius: 8)
                 }
-                .padding(.top, 6)
+                .padding(.top, 8)
 
                 VStack(spacing: 6) {
                     Text("Welcome to TimezoneNow")
@@ -67,11 +62,10 @@ struct WelcomeView: View {
                             .font(.system(size: 12, weight: .bold))
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 38)
-                    .background(TZTheme.accent)
-                    .foregroundStyle(Color.black)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .shadow(color: TZTheme.accent.opacity(0.28), radius: 10, y: 3)
+                    .frame(height: 36)
+                    .background(TZTheme.textPrimary)
+                    .foregroundStyle(TZTheme.background)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .keyboardShortcut(.return, modifiers: [])

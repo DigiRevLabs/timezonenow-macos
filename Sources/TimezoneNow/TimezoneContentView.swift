@@ -14,14 +14,6 @@ struct TimezoneContentView: View {
 
     var body: some View {
         ZStack {
-            RadialGradient(
-                colors: [TZTheme.accent.opacity(0.12), Color.clear],
-                center: .top,
-                startRadius: 10,
-                endRadius: 240
-            )
-            .ignoresSafeArea()
-
             VStack(spacing: 14) {
                 headerRow
                 scrubberCard
